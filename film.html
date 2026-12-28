@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="uk" class="boot"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Фільм. Кінотеатр «Жовтень»</title>
-<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://media.themoviedb.org"><link rel="preload" href="fonts/Terykon-VF.ttf" as="font" crossorigin><link rel="stylesheet" href="base.css?24"><link rel="stylesheet" href="site.css?24">
+<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://media.themoviedb.org"><link rel="preload" href="fonts/Terykon-VF.ttf" as="font" crossorigin><link rel="stylesheet" href="base.css?27"><link rel="stylesheet" href="site.css?27">
 <style>:root{--bg:#0E4A40;--fg:#F4E36B}
 .vid{position:relative;margin:0 var(--pad);height:min(54svh,56vw);overflow:hidden;background:#000;container-type:size}.vid img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 /* ролик ширший за вікно: назва й логотип YouTube лишаються за краєм */
@@ -23,7 +23,7 @@
 <section class="film"><div class="tab"><h1></h1><p></p></div><div class="side"><h2>Сеанси</h2><div class="cal" role="group" aria-label="Дата"></div><div class="times"></div></div>
 <div class="info"><div class="body"></div><dl class="facts"></dl></div></section>
 <section class="sec"><h2>Також у залі</h2><div class="more"></div></section></main>
-<script src="logo.js?24"></script><script src="films.js?24"></script><script src="site.js?24"></script><script>
+<script src="logo.js?27"></script><script src="films.js?27"></script><script src="site.js?27"></script><script>
 const q=new URLSearchParams(location.search),id=FILMS[q.get('id')]?q.get('id'):'356451',f=FILMS[id];
 theme(f.bg,f.fg);document.title=f.t+'. Кінотеатр «Жовтень»';$('.vid').innerHTML=`<img ${still(f,'100vw')} alt="" fetchpriority="high">`;requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('boot')));$('.tab h1').textContent=f.t;$('.tab p').textContent=[f.o.trim()!==f.t&&f.o.trim(),dur(f.d),f.r].filter(Boolean).join(', ');
 $('.body').innerHTML=f.p.filter(x=>!/^ФІЛЬМ /.test(x)).map(x=>`<p>${x}</p>`).join('');

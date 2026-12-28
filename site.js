@@ -51,6 +51,7 @@ function playLogo(svg,T=1150){
  if(calm)return;const ps=$$('.pen path',svg),L=ps.map(p=>p.getTotalLength()),sum=L.reduce((a,b)=>a+b,0);let t=80;
  ps.forEach((p,i)=>{const l=L[i],ms=T*l/sum;p.animate([{strokeDasharray:`${l} ${l}`,strokeDashoffset:l},{strokeDasharray:`${l} ${l}`,strokeDashoffset:0}],{duration:ms,delay:t,fill:'backwards',easing:'linear'});t+=ms});
  // літери м'яко розгоряються зліва направо, одна хвиля слідом за пером
+ const dot=$('.dot',svg);if(dot)dot.animate([{opacity:0},{opacity:1}],{duration:260,delay:80+T*.3,fill:'backwards'});
  $$('.word>path',svg).forEach((p,i)=>p.animate([{opacity:0},{opacity:1}],{duration:620,delay:80+T*.55+i*75,fill:'backwards',easing:'cubic-bezier(.35,0,.25,1)'}));
 }
 // Схематична зала для адаптованих показів
@@ -65,14 +66,14 @@ const pocket=skip=>`<section class="pocket" aria-label="Глядачам">${Obje
 (function shell(){
  const here=location.pathname.split('/').pop()||'kadr.html',nav=[['seansy.html','Сеанси'],['skoro.html','Скоро у прокаті'],['history.html','Історія'],['contacts.html','Контакти']];
  const h=document.createElement('header');h.className='head';
- h.innerHTML=`<a class="home" href="kadr.html" aria-label="Кінотеатр Жовтень, на головну">${logo()}</a><nav aria-label="Головне меню">${nav.map(([u,t])=>`<a href="${u}" ${u===here?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
+ h.innerHTML=`<a class="home" href="kadr.html" aria-label="Кінотеатр Жовтень, на головну">${logo(31,true)}</a><nav aria-label="Головне меню">${nav.map(([u,t])=>`<a href="${u}" ${u===here?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
  document.body.prepend(h);
  const f=document.createElement('footer');f.className='foot';
  f.innerHTML=`<div class="cols"><div><a class="rub big" href="tel:+380673299830">(067) 329-98-30</a><p>вул. Костянтинівська, 26, Київ<br>метро «Контрактова площа»</p></div>
  <div><p class="ttl">Кінотеатр</p><ul>${nav.map(([u,t])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>
  <div><p class="ttl">Глядачам</p><ul><li><a href="adaptovani.html">Адаптовані покази</a></li><li><a href="znyzhky.html">Знижки</a></li><li><a href="sertyfikat.html">Сертифікат на кіно</a></li></ul></div>
  <div><p class="ttl">На зв’язку</p><ul><li><a href="https://www.facebook.com/zhovten/">Facebook</a></li><li><a href="https://instagram.com/zhovten.cinema">Instagram</a></li><li><a href="mailto:ms-kino@zhovten-kino.kyiv.ua">Email</a></li></ul></div></div>
- ${logo()}<div class="legal"><span>ТОВ «Кіноман», 2005–2026</span><span>Єдиний в Україні учасник Europa Cinemas</span><span>Концепт редизайну, не офіційний сайт. Квитки тут не продаються</span><span>Схема: дані © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></div>`;
+ ${logo(15)}<div class="legal"><span>ТОВ «Кіноман», 2005–2026</span><span>Єдиний в Україні учасник Europa Cinemas</span><span>Концепт редизайну, не офіційний сайт. Квитки тут не продаються</span><span>Схема: дані © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></div>`;
  document.body.append(f);
  // на головній щоразу, на внутрішніх лише коли прийшли ззовні
  if(here==='kadr.html'||!document.referrer.startsWith(location.origin))playLogo($('.head .lockup'));

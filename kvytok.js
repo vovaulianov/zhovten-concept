@@ -57,7 +57,7 @@ $('.pay').onsubmit=e=>{e.preventDefault();if(!mail.value.trim()||!mail.checkVali
 function finish(){
  $('.save').textContent=mine.length>1?'Зберегти квитки':'Зберегти квиток';
  $('.done .lead').textContent=`${tickets(mine.length)} на «${f.t}». У справжньому сервісі лист прийшов би на ${mail.value.trim()}. Це зразок: гроші не списано, місця не заброньовано.`;
- $('.tks').innerHTML=mine.map(m=>`<article class="tk"><div>${logo()}<div><h3>${f.t}</h3><p>${when}</p><p>Зразок, не дійсний для входу</p></div></div><div><dl><dt>Ряд</dt><dd class="rub">${m.r+1}</dd><dt>Місце</dt><dd class="rub">${m.i+1}</dd></dl></div></article>`).join('');
+ $('.tks').innerHTML=mine.map(m=>`<article class="tk"><div>${logo(28)}<div><h3>${f.t}</h3><p>${when}</p><p>Зразок, не дійсний для входу</p></div></div><div><dl><dt>Ряд</dt><dd class="rub">${m.r+1}</dd><dt>Місце</dt><dd class="rub">${m.i+1}</dd></dl></div></article>`).join('');
  if(!calm)$$('.tk').forEach((t,k)=>t.animate([{clipPath:'inset(0 0 100% 0)',transform:'translateY(-24px)'},{clipPath:'inset(0)',transform:'none'}],{duration:620,delay:k*110,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'}));
 }
 // Квитки одним зображенням: ті самі шрифти, логотип і відрив, що й на екрані

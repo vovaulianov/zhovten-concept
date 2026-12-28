@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Адаптовані покази. Кінотеатр «Жовтень»</title>
-<link rel="preconnect" href="https://media.themoviedb.org"><link rel="preload" href="fonts/Terykon-VF.ttf" as="font" crossorigin><link rel="stylesheet" href="base.css?24"><link rel="stylesheet" href="site.css?24">
+<link rel="preconnect" href="https://media.themoviedb.org"><link rel="preload" href="fonts/Terykon-VF.ttf" as="font" crossorigin><link rel="stylesheet" href="base.css?27"><link rel="stylesheet" href="site.css?27">
 <style>:root{--bg:#1B1B1D;--fg:#FFFFFF}</style></head><body>
 <main><section class="guide"><div><h1>Адаптовані покази</h1><p class="lead">Більшість фільмів у нашому репертуарі має версію для глядачів із порушеннями слуху та зору: SDH-субтитри й аудіоопис.</p><p><a class="btn" href="tel:+380672475973">Адміністратор: (067) 247-59-73</a></p></div></section>
 <section class="part"><h2>Як подивитися</h2><ul class="rules"><li><b>Знайдіть позначку SDH біля сеансу</b>Застосунок для конкретного фільму вказано в його описі, або його підкаже каса.</li><li><b>Завантажте застосунок заздалегідь</b>Усі вони безкоштовні в App Store та Google Play. Допоможуть адміністратор або касир.</li><li><b>Попередьте нас перед показом</b>Якщо потрібні адаптовані субтитри, зателефонуйте адміністратору.</li></ul></section>
 <section class="part"><h2>Застосунки</h2><p class="lead">Подив, Earcatch, Subcatch, Greta, MovieReading</p></section>
 <section class="part"><h2>Найближчі сеанси</h2><ul class="rules sdh"></ul></section>
 </main>
-<script src="logo.js?24"></script><script src="films.js?24"></script><script src="site.js?24"></script><script>
+<script src="logo.js?27"></script><script src="films.js?27"></script><script src="site.js?27"></script><script>
 $('.guide').insertAdjacentHTML('beforeend',leaf('adaptovani'));$('main').insertAdjacentHTML('beforeend',pocket('adaptovani'));
 $('.sdh').innerHTML=Object.entries(FILMS).map(([id,f])=>[id,f,f.s.find(s=>s[2]==='u')]).filter(x=>x[2]).sort((a,b)=>(a[2][0]+a[2][1]<b[2][0]+b[2][1])?-1:1).slice(0,8).map(([id,f,s])=>`<li><b><a href="kvytok.html?id=${id}&s=${s[0]}_${s[1]}">${f.t}</a></b>${day(s[0])} ${mon(s[0])} о ${s[1]}</li>`).join('');
 </script></body></html>

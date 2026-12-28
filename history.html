@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Історія. Кінотеатр «Жовтень»</title>
-<link rel="preconnect" href="https://media.themoviedb.org"><link rel="preload" href="fonts/Terykon-VF.ttf" as="font" crossorigin><link rel="stylesheet" href="base.css?24"><link rel="stylesheet" href="site.css?24">
+<link rel="preconnect" href="https://media.themoviedb.org"><link rel="preload" href="fonts/Terykon-VF.ttf" as="font" crossorigin><link rel="stylesheet" href="base.css?27"><link rel="stylesheet" href="site.css?27">
 <style>:root{--bg:#D5E4E1;--fg:#2A1A1C}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .open{display:grid;grid-template-columns:5fr 7fr;align-items:end;gap:clamp(28px,4vw,64px);padding-top:clamp(20px,2vw,32px)}.page.open h1{font-size:clamp(42px,5.4vw,86px)}.open img{width:100%;height:min(calc(100svh - var(--head) - 70px),50vw);object-fit:cover;object-view-box:inset(2.5% 1.5%)}
@@ -28,7 +28,7 @@
 <section class="yr" data-y="2021" data-c="#1F3FA0,#FFE27A"><h2><span class="sr">2021. </span>Дійсний член</h2><p>З 1 січня «Жовтень» є дійсним членом Europa Cinemas, єдиним в Україні.</p></section>
 <section class="yr" data-y="2026" data-c="#0E4A40,#F4E36B"><h2><span class="sr">2026. </span>95 років</h2><p>Ювілей відсвяткували 29 січня. А наприкінці року в залу повертається «Ля Палісіада» Філіпа Сотниченка.</p><p><a class="btn" href="film.html?id=355599">До фільму</a></p></section>
 </div></div></main>
-<script src="logo.js?24"></script><script src="films.js?24"></script><script src="site.js?24"></script><script>
+<script src="logo.js?27"></script><script src="films.js?27"></script><script src="site.js?27"></script><script>
 $('.year').innerHTML='<span><i>'+[...'0123456789'].map(n=>`<b>${n}</b>`).join('')+'</i></span>';$('.year').innerHTML=$('.year').innerHTML.repeat(4);
 const reels=$$('.year i'),ys=$$('.yr'),line=$('.line');let on;
 function show(s){if(s===on)return;on=s;ys.forEach(x=>x.classList.toggle('on',x===s));[...s.dataset.y].forEach((n,i)=>{reels[i].style.transform=`translateY(-${n}em)`;reels[i].parentNode.style.width=reels[i].children[n].offsetWidth/parseFloat(getComputedStyle(reels[i]).fontSize)+.035+'em'});theme(...s.dataset.c.split(','))}
