@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Квитки. Кінотеатр «Жовтень»</title>
+<link rel="preconnect" href="https://media.themoviedb.org"><link rel="preload" href="fonts/Terykon-VF.ttf" as="font" crossorigin><link rel="stylesheet" href="base.css?24"><link rel="stylesheet" href="site.css?24">
+<style>
+.buy{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:clamp(32px,5vw,80px);padding:clamp(20px,2vw,32px) var(--pad) 0;min-height:calc(100svh - var(--head))}
+[hidden]{display:none!important}
+/* зала */
+.map{container-type:inline-size;min-width:0}
+.screen{width:min(84%,780px);margin:0 auto 8px;text-align:center;font-weight:600;line-height:58px;height:58px;border-top:8px solid var(--fg);background:color-mix(in srgb,var(--fg) 14%,var(--bg));clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
+.rowsbox{overflow-x:auto;scrollbar-width:none;padding:18px 0 8px}
+.seats{--g:4px;--s:max(27px,min(52px,calc((100cqw - 80px)/var(--cols) - var(--g)),calc((100svh - 330px)/var(--rows) - var(--g))));width:max-content;margin:0 auto;display:grid;gap:var(--g)}
+.line{display:grid;grid-template-columns:34px auto 34px;align-items:center}.line>span{font-size:14px;font-weight:600;text-align:center}.line>div{display:flex;justify-content:center;gap:var(--g)}
+.seat{width:var(--s);height:var(--s);flex:none;background:color-mix(in srgb,var(--fg) 58%,var(--bg));font-size:clamp(12px,calc(var(--s)*.36),16px);font-weight:700;line-height:1;display:grid;place-items:center;color:#0000;transition:background-color .15s,color .15s}
+.seat:hover,.seat:focus-visible{background:color-mix(in srgb,var(--fg) 80%,var(--bg));color:var(--bg)}.seat:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.seat[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.seat[aria-disabled=true]{background:color-mix(in srgb,var(--fg) 16%,var(--bg));color:#0000;cursor:default}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:22px}.key span{display:flex;align-items:center;gap:9px}.key i{width:22px;height:22px;background:color-mix(in srgb,var(--fg) 58%,var(--bg))}.key i.s{background:var(--fg)}.key i.t{background:color-mix(in srgb,var(--fg) 16%,var(--bg))}
+/* замовлення */
+.order{position:sticky;top:calc(var(--head) + 20px);align-self:start}.order h1{font-size:clamp(28px,2.7vw,42px)}.order h1 a{text-decoration:none}.order h1 a:hover{text-decoration:underline}
+.when{margin:12px 0 28px}.picked li{display:flex;align-items:center;gap:12px;padding:5px 0;font-weight:600}.picked li span:first-child{margin-right:auto}.picked button{padding:6px 0;text-decoration:underline;text-underline-offset:.2em;font-weight:450}
+.sum{font-size:clamp(34px,3.2vw,48px);margin:20px 0 18px}.proto{font-size:15px;margin-top:20px;text-align:center}
+/* оплата */
+.pay{max-width:620px}.pay h2,.done h2{font-size:clamp(38px,5.2vw,80px);margin-bottom:34px}.field{margin-bottom:26px}.field label{display:block;font-weight:700;margin-bottom:8px}
+.field input{width:100%;font:inherit;font-size:22px;color:inherit;background:color-mix(in srgb,var(--fg) 14%,var(--bg));border:0;border-bottom:3px solid var(--fg);border-radius:0;padding:14px 16px;outline:none}.field input:focus{background:color-mix(in srgb,var(--fg) 24%,var(--bg))}
+.field input::placeholder{color:inherit;opacity:.65}.field p{margin-top:8px;font-size:16px}.field .err{font-weight:700}.promo{display:flex;gap:6px}.promo .btn{flex:none}.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}.acts .back{padding:12px 0;text-decoration:underline;text-underline-offset:.25em}
+/* квиток */
+.done{max-width:860px;min-width:0}.done .acts{margin:26px 0 34px}.tks{display:grid;gap:12px}
+.tk{position:relative;display:grid;grid-template-columns:7fr 3fr;min-height:270px;background:var(--fg);color:var(--bg);--m:radial-gradient(circle 20px at 70% 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 20px at 70% 100%,#0000 97%,#000) bottom/100% 51% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+.tk::before{content:"";position:absolute;left:70%;top:32px;bottom:32px;border-left:3px dashed}.tk>div{padding:26px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-width:0}
+.tk .lockup{width:min(100%,250px)}.tk h3{font-family:Terykon;font-weight:900;letter-spacing:.036em;font-size:clamp(26px,3.6vw,50px);line-height:1.06;margin-bottom:8px}.tk dl{display:grid;gap:10px;margin:0}.tk dt{font-weight:600}.tk dd{margin:0;font-size:clamp(44px,5.6vw,78px);line-height:.9}
+@media(max-width:900px){.buy{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:6px}.map{order:2}.order{position:static;order:1}.when{margin-bottom:0}.screen{width:100%;height:44px;line-height:36px}.seats{--s:36px}
+.s1 .sheet{position:sticky;bottom:0;order:3;margin:0 calc(-1*var(--pad));padding:14px var(--pad) 16px;background:var(--bg);border-top:3px solid var(--fg);z-index:5}.s1 .sheet{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px}.s1 .sheet .sum{font-size:32px;margin:0}.s1 .hint,.s1 .picked{grid-column:1/-1}.s1 .sheet>div{display:contents}
+.s1 .picked{display:flex;flex-wrap:wrap;gap:0 14px;font-size:15px}.s1 .picked li{padding:0}.s1 .picked button{display:none}.order{display:contents}.order>header{order:1}.pay{order:2}.done{order:2}.s2 .sheet,.s3 .sheet{order:3}.tk{min-height:200px}.tk>div{padding:18px}.tk .lockup{width:170px}}
+</style></head><body>
+<main class="buy s1">
+<section class="map" aria-label="Схема зали"><div class="screen">екран</div><div class="rowsbox"><div class="seats"></div></div><div class="key"><span><i></i>вільне</span><span><i class="s"></i>ваше</span><span><i class="t"></i>зайняте</span></div><p class="proto">Прототип: розташування рядів і зайняті місця умовні.</p></section>
+<form class="pay" novalidate hidden><h2 tabindex="-1">Оплата</h2>
+<div class="field"><label for="mail">Куди надіслати квитки</label><input id="mail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" aria-describedby="mail-e mail-h"><p class="err" id="mail-e" role="alert"></p><p id="mail-h">Якщо сеанс скасують через повітряну тривогу, на цю адресу прийде промокод на наступне відвідування.</p></div>
+<div class="field"><label for="code">Промокод сертифіката</label><div class="promo"><input id="code" autocomplete="off" aria-describedby="code-h code-e"><button type="button" class="btn">Застосувати</button></div><p id="code-h">Один сертифікат покриває один квиток. Для проби введіть KINO60.</p><p class="err" id="code-e" role="status"></p></div>
+<p>Маєте право на <a href="znyzhky.html">знижку</a>? Її оформлюють у касі з посвідченням.</p>
+<div class="acts"><button class="btn go"></button><button type="button" class="back">Змінити місця</button></div><p style="margin-top:20px;font-size:15px">Оплачуючи, ви погоджуєтеся з правилами кінотеатру «Жовтень».<br>Прототип: гроші не списуються, адреса нікуди не надсилається.</p></form>
+<section class="done" hidden><h2 tabindex="-1">Гарного показу</h2><p class="lead"></p><div class="acts"><button class="btn save"></button><a class="back" href="seansy.html">До сеансів</a></div><div class="tks"></div></section>
+<aside class="order"><header><h1></h1><p class="when"></p></header><div class="sheet"><div aria-live="polite"><ul class="picked"></ul><p class="rub sum"></p></div><button class="btn next">До оплати</button><p class="hint">Оберіть місця на схемі, до шести за раз.</p></div></aside>
+</main>
+<script src="logo.js?24"></script><script src="films.js?24"></script><script src="site.js?24"></script><script src="kvytok.js?24"></script></body></html>

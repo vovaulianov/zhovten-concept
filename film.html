@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="uk" class="boot"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Фільм. Кінотеатр «Жовтень»</title>
+<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://media.themoviedb.org"><link rel="preload" href="fonts/Terykon-VF.ttf" as="font" crossorigin><link rel="stylesheet" href="base.css?24"><link rel="stylesheet" href="site.css?24">
+<style>:root{--bg:#0E4A40;--fg:#F4E36B}
+.vid{position:relative;margin:0 var(--pad);height:min(54svh,56vw);overflow:hidden;background:#000;container-type:size}.vid img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+/* ролик ширший за вікно: назва й логотип YouTube лишаються за краєм */
+.vid iframe{position:absolute;left:50%;top:50%;width:max(108cqw,calc(100cqh*1.7778 + 270px));aspect-ratio:16/9;border:0;transform:translate(-50%,-50%);pointer-events:none;visibility:hidden}.vid.live iframe{visibility:visible;-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(circle at 50% 50%,#0000 calc(var(--r)*.72),#000 var(--r));--r:110px;animation:iris 1.5s cubic-bezier(.16,.7,.3,1);transition:--r .4s}.vid.clear iframe{--r:0px}
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}@keyframes iris{from{--r:max(62cqw,62cqh)}}
+.vid .ctl{position:absolute;right:0;bottom:0;display:flex}.vid .ctl button+button{border-left:2px solid var(--fg)}
+.cinema{width:min(1280px,94vw,150svh);max-width:none;padding:0;background:#000}.cinema iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.cinema form{display:flex;justify-content:flex-end}
+.tab h1{font-size:clamp(38px,5.2vw,84px);margin-top:-.08em}.tab p{margin-top:10px;font-size:19px}
+.film{display:grid;grid-template-columns:minmax(300px,4fr) 8fr;grid-template-rows:auto 1fr;gap:clamp(28px,3vw,44px) clamp(32px,6vw,96px);padding:clamp(36px,4vw,64px) var(--pad) 0}
+.side{grid-area:1/1/span 2;position:sticky;top:calc(var(--head) + 20px);align-self:start;max-width:440px}.side h2,.info h2{font-size:clamp(28px,2.8vw,44px);margin-bottom:20px}.side .cal{margin-left:-10px}.side .times{margin-top:14px;flex-direction:column}
+/* сеанс тут головна дія: велика залита кнопка, а обраний день лише підсвічений */
+.side .days button[aria-pressed=true]{background:color-mix(in srgb,var(--fg) 20%,var(--bg));color:var(--fg)}
+.buy{display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--fg);color:var(--bg);text-decoration:none;transition:background-color .35s,color .35s}.buy .rub{flex:none;width:3.1em;font-size:42px;line-height:1;letter-spacing:.05em}.buy b{display:block;font-size:19px;line-height:1.2}.buy small{display:block;font-size:15px;line-height:1.25;margin-top:3px}.buy:hover b,.buy:focus-visible b{text-decoration:underline;text-underline-offset:.2em}
+.vid .btn{background:var(--bg);color:var(--fg)}
+.body p{font-size:20px;line-height:1.5;max-width:36em;margin-bottom:16px}.body p:first-child{font-size:clamp(22px,2.1vw,30px);line-height:1.34;max-width:28em;margin-bottom:26px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:9px 28px;margin:44px 0;max-width:44em}.facts dt{font-weight:700}.facts dd{margin:0}
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px;margin-top:32px}.more a{text-decoration:none}.more .f{aspect-ratio:16/10;overflow:hidden;margin-bottom:12px}.more img{width:100%;height:100%;object-fit:cover}.more a:hover h3{text-decoration:underline}.more h3{font-size:20px}
+@media(max-width:900px){.side .cal{margin-left:-7px}.vid{height:64vw}.vid .btn{padding:9px 14px;font-size:15px}.film{grid-template:none/minmax(0,1fr);padding-top:22px}.side{grid-area:auto;position:static}.more{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:12px}}
+</style></head><body>
+<main><div class="vid"></div>
+<section class="film"><div class="tab"><h1></h1><p></p></div><div class="side"><h2>Сеанси</h2><div class="cal" role="group" aria-label="Дата"></div><div class="times"></div></div>
+<div class="info"><div class="body"></div><dl class="facts"></dl></div></section>
+<section class="sec"><h2>Також у залі</h2><div class="more"></div></section></main>
+<script src="logo.js?24"></script><script src="films.js?24"></script><script src="site.js?24"></script><script>
+const q=new URLSearchParams(location.search),id=FILMS[q.get('id')]?q.get('id'):'356451',f=FILMS[id];
+theme(f.bg,f.fg);document.title=f.t+'. Кінотеатр «Жовтень»';$('.vid').innerHTML=`<img ${still(f,'100vw')} alt="" fetchpriority="high">`;requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('boot')));$('.tab h1').textContent=f.t;$('.tab p').textContent=[f.o.trim()!==f.t&&f.o.trim(),dur(f.d),f.r].filter(Boolean).join(', ');
+$('.body').innerHTML=f.p.filter(x=>!/^ФІЛЬМ /.test(x)).map(x=>`<p>${x}</p>`).join('');
+$('.facts').innerHTML=[['Режисер',f.by],['У ролях',f.cast],['Жанр',f.g.join(', ')],['Виробництво',f.c],['Мова',f.l],['Тривалість',dur(f.d)],['У прокаті з',day(f.from_)+' '+mon(f.from_)+' '+f.from_.slice(0,4)]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+const yt=(f.tr.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/)||[])[1];
+// Трейлер сам іде вгорі без звуку. Перші три секунди посередині висить значок YouTube, тож відео розкривається від країв, як діафрагма, і доходить до центру, коли значок зник
+if(yt){
+ const vid=$('.vid'),src=(q)=>`https://www.youtube-nocookie.com/embed/${yt}?${q}&rel=0&playsinline=1`;let fr,stopped=false,shown=false,len=0,again=0;
+ vid.insertAdjacentHTML('beforeend','<div class="ctl"><button class="btn stop" hidden>Зупинити</button><button class="btn sound">Трейлер зі звуком</button></div>');
+ const say=(func,args=[])=>fr?.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*'),stop=$('.stop');
+ const run=()=>{if(fr||stopped)return;fr=document.createElement('iframe');fr.allow='autoplay';fr.tabIndex=-1;fr.title='Трейлер без звуку';fr.setAttribute('aria-hidden','true');
+  fr.src=src(`autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`);
+  fr.onload=()=>fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*');vid.insertBefore(fr,$('.ctl'))};
+ let state,clear;addEventListener('message',e=>{if(!fr||e.source!==fr.contentWindow)return;let m;try{m=JSON.parse(e.data)}catch{return}const st=m.event==='onStateChange'?m.info:m.info?.playerState;if(st!==undefined&&st!==state){state=st;clearTimeout(clear);if(st===1)clear=setTimeout(()=>vid.classList.add('clear'),3700)}if(st===1&&!shown){shown=true;setTimeout(()=>{if(!stopped){vid.classList.add('live');stop.hidden=false;setTimeout(()=>vid.classList.add('clear'),6000)}},Math.max(0,2300-performance.now()))}const n=m.info;if(n?.duration)len=n.duration;if(len&&n?.currentTime>len-.7&&performance.now()-again>3000){again=performance.now();say('seekTo',[0,true])}});
+ const halt=()=>{stopped=true;say('pauseVideo');vid.classList.remove('live','clear');stop.hidden=true};
+ stop.onclick=()=>{halt();$('.sound').focus()};
+ $('.sound').onclick=()=>{halt();const d=document.createElement('dialog');d.className='cinema';d.innerHTML=`<iframe src="${src('autoplay=1')}" allow="autoplay; fullscreen" allowfullscreen title="Трейлер"></iframe><form method="dialog"><button class="btn">Закрити</button></form>`;document.body.append(d);d.onclose=()=>d.remove();d.onclick=e=>e.target===d&&d.close();d.showModal()};
+ if(!calm&&!navigator.connection?.saveData)run();
+ new IntersectionObserver(e=>{if(!stopped)say(e[0].isIntersecting?'playVideo':'pauseVideo')},{threshold:.2}).observe(vid);
+}
+const ds=[...new Set(f.s.map(s=>s[0]))].sort(),[sd]=(q.get('s')||'').split('_');let D=ds.includes(sd)?sd:ds[0];
+function draw(){$('.times').innerHTML=f.s.filter(s=>s[0]===D).map(([d,t,k,h,x=''])=>`<a class="buy" href="kvytok.html?id=${id}&s=${d}_${t}"><span class="rub">${t}</span><span><b>Купити квиток</b><small>${[LANG[k],...[...x].map(c=>EXTRA[c])].join(', ')}<br>зал ${HALLS[h]}</small></span></a>`).join('')}
+dates($('.cal'),ds,D,d=>{D=d;draw()});draw();
+const near=Object.entries(FILMS).filter(([k,x])=>k!==id&&x.s.some(s=>s[0]===D)&&x.img!==f.img).sort((a,b)=>b[1].g.filter(g=>f.g.includes(g)).length-a[1].g.filter(g=>f.g.includes(g)).length).slice(0,4);
+$('.more').innerHTML=near.map(([k,x])=>`<a href="${film(k)}"><div class="f"><img loading="lazy" ${still(x,"(max-width:900px) 46vw, 24vw")} alt=""></div><h3>${x.t}</h3></a>`).join('');if(!near.length)$('.more').parentElement.hidden=true;
+</script></body></html>

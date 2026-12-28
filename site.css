@@ -1,0 +1,78 @@
+@font-face{font-family:Terykon;src:url(fonts/Terykon-VF.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@view-transition{navigation:auto}::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:.12s}
+.boot,.boot *{transition:none!important}
+:root{--bg:#0E4A40;--fg:#F4E36B;--pad:clamp(16px,2.4vw,36px);--n:14px;--head:72px;}
+body{background:var(--bg);color:var(--fg);font:450 17px/1.45 Terykon,sans-serif;font-synthesis:none;transition:background-color .35s,color .35s;overflow-x:clip}
+h1,h2,.rub{font-family:Terykon,sans-serif;font-weight:900;letter-spacing:.036em;line-height:1.06}
+h1{font-size:clamp(34px,4.3vw,66px)}h2{font-size:clamp(38px,5.6vw,88px)}h3{font-weight:700;font-size:24px;line-height:1.18}
+[hidden]{display:none!important}
+.sec{padding:clamp(88px,10vw,150px) var(--pad) 0}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);font-weight:700;padding:14px 24px;text-decoration:none;white-space:nowrap;transition:background-color .35s,color .35s}.btn:hover{text-decoration:underline}
+/* шапка */
+.head{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:26px;height:var(--head);padding:0 var(--pad);transition:background-color .35s}
+.head .home{margin-right:auto;display:block;width:clamp(230px,20vw,300px)}.lockup{display:block;width:100%;height:auto;overflow:visible}
+.head nav{display:flex;gap:26px;font-weight:600}.head nav a{text-decoration:none;padding:8px 0;white-space:nowrap}.head nav a:hover,.head nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+/* підвал */
+.foot{margin-top:clamp(100px,12vw,180px);background:var(--fg);color:var(--bg);padding:clamp(40px,5vw,72px) var(--pad) var(--pad);transition:background-color .35s,color .35s}
+.foot .cols{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.2fr;gap:40px 28px}.foot .ttl{font-weight:700;margin-bottom:12px}
+.foot li{margin:7px 0}.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}.foot .big{font-size:clamp(26px,2.9vw,44px);display:block;margin-bottom:14px}
+.foot .lockup{margin:clamp(56px,8vw,120px) 0 0}.foot .legal{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:26px;font-size:15px}
+/* дати: один рядок без ліній; заливку має тільки обраний день */
+.cal{min-width:0}
+.days{display:grid;grid-template-columns:repeat(var(--k),minmax(0,64px));max-width:100%}
+.cal small{font-size:15px;line-height:1;font-weight:600}.days .mon{padding:0 0 8px 10px;white-space:nowrap}
+.days button{padding:9px 10px 10px;text-align:left;transition:background-color .25s,color .25s}.days .rub{display:block;font-size:28px;line-height:1;margin-top:5px}
+.days svg{display:block;width:22px;height:28px;margin-top:5px;fill:none;stroke:currentColor;stroke-width:3.5}
+.cal button:hover{background:color-mix(in srgb,var(--fg) 14%,var(--bg))}.cal button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.popup{position:absolute;inset:auto;margin:0;border:0;padding:20px;background:var(--fg);color:var(--bg)}.popup p{font-weight:700;margin:0 0 8px}.popup div+p{margin-top:16px}
+.popup div{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.popup button{height:44px;text-align:center;font-weight:700;font-size:18px}.popup button:disabled{opacity:.38;font-weight:450;cursor:default}
+.popup button:not(:disabled):hover{background:color-mix(in srgb,var(--bg) 18%,var(--fg))}.popup button[aria-pressed=true],.popup button[aria-pressed=true]:hover{background:var(--bg);color:var(--fg)}
+.times{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;flex-direction:column;gap:3px;padding:7px 9px 6px;text-decoration:none;background:color-mix(in srgb,var(--fg) 14%,var(--bg));transition:background-color .2s,color .2s}
+.chip .rub{font-size:17px;line-height:1;letter-spacing:.075em}.chip small{font-size:12px;font-weight:600;line-height:1.1}.chip:hover,.chip[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+dialog{border:0;background:var(--fg);color:var(--bg);padding:34px;max-width:min(460px,calc(100vw - 32px));margin:auto}dialog::backdrop{background:rgba(0,0,0,.6)}dialog p{margin:12px 0 22px}dialog .btn{background:var(--bg);color:var(--fg)}
+/* внутрішні сторінки */
+.lead{font-size:clamp(20px,2vw,28px);line-height:1.35;max-width:34em}
+.page{padding:clamp(40px,6vw,90px) var(--pad) 0}.page h1{font-size:clamp(42px,7.4vw,118px);max-width:12ch}.page h1+.lead{margin-top:32px}
+.two{display:grid;grid-template-columns:5fr 7fr;gap:30px clamp(30px,6vw,96px);margin-top:clamp(56px,7vw,110px)}.two h2{font-size:clamp(30px,3.6vw,56px)}
+.rules li{padding:0 0 22px;max-width:38em}.rules b{display:block;font-size:21px;font-weight:700;margin-bottom:3px}
+@media(max-width:900px){:root{--head:0px;--n:10px}.head{position:static;height:auto;flex-wrap:wrap;gap:12px 20px;padding:16px var(--pad)}.head .home{width:250px}.days button{padding:9px 7px 10px}.days .mon{padding-left:7px}.days .rub{font-size:25px}.days svg{height:25px}.head nav{gap:0 clamp(8px,3.4vw,20px);flex-wrap:wrap;font-size:clamp(13px,4vw,16px);width:100%}
+.foot .cols{grid-template-columns:1fr 1fr}.foot .cols>div:first-child,.foot .cols>div:last-child{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
+/* цінники знижок */
+.coin{display:inline-flex;align-items:center;justify-content:center;gap:.12em;height:2em;background:var(--fg);color:var(--bg);border-radius:50%;font-family:Terykon,sans-serif;font-weight:900;line-height:1;white-space:nowrap}.coin small{font-size:.36em;letter-spacing:.036em}
+.coin.one{width:2em}.coin.ten{width:3.3em}
+.hall{display:block;width:100%;height:100%}
+/* сітка постерів: рядки картки спільні, тож назви й години стоять на одній лінії */
+.posters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(12px,1.4vw,20px)}
+.posters>li{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;padding-bottom:40px}.posters .none{grid-column:1/-1;display:block}
+.age{position:absolute;left:0;top:0;z-index:1;background:var(--bg);color:var(--fg);font-size:15px;font-weight:700;line-height:1;padding:7px 10px 8px;transition:background-color .35s,color .35s}
+.posters .pic{position:relative;display:block;aspect-ratio:2/3;overflow:hidden;margin-bottom:14px}.posters .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.posters li:hover .pic img{transform:scale(1.03)}
+.posters h3{font-size:20px}.posters h3 a{text-decoration:none}.posters h3 a:hover{text-decoration:underline}.posters .times{align-self:start;align-content:start;margin-top:12px;gap:4px}
+@media(max-width:1200px){.posters{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:700px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* буклети стоять у «кишені» підвалу й визирають, коли на них наводять */
+.leaf{display:block;text-decoration:none;flex:none}.cover{position:relative;height:100%;overflow:hidden;padding:28px 30px 28px 44px;background:var(--b);color:var(--c);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:16px;background:color-mix(in srgb,var(--b) 80%,#000)}
+.cover h3{font-family:Terykon;font-weight:900;letter-spacing:.036em;font-size:clamp(28px,2.9vw,46px);line-height:1.06}.cover p{margin-top:10px;font-size:18px;line-height:1.35;max-width:24em}
+.art{position:absolute;left:16px;right:0;bottom:0;height:58%}
+.adaptovani{--b:#8E8E8C;--c:#111}.znyzhky{--b:#C0251F;--c:#F6E7BD}.sertyfikat{--b:#E9C437;--c:#20201E}
+.adaptovani .art{border-bottom:44px solid #3A3A39}
+.znyzhky .art{padding:0 28px;font-size:clamp(60px,5.7vw,90px)}.znyzhky .coin{position:absolute;background:var(--c);color:var(--b)}.znyzhky .one{left:28px;top:0;font-size:1.12em}.znyzhky .ten{right:28px;top:1.62em;background:#20201E;color:var(--c)}
+.stub{position:absolute;left:28px;right:-30px;top:4%;padding:30px 60px 34px 34px;background:var(--c);color:var(--b);-webkit-mask:radial-gradient(circle 18px at 0 50%,#0000 97%,#000);mask:radial-gradient(circle 18px at 0 50%,#0000 97%,#000)}
+.pocket{display:flex;justify-content:center;overflow-x:clip;margin-top:clamp(90px,10vw,150px);padding:0 var(--pad)}
+.pocket .leaf{width:min(29%,430px);height:clamp(420px,37vw,560px);margin-bottom:-74px;position:relative}.pocket .leaf+.leaf{margin-left:-3.2%}
+.pocket .leaf:nth-child(1) .cover{transform:rotate(-2deg)}.pocket .leaf:nth-child(2){top:26px}.pocket .leaf:nth-child(2) .cover{transform:rotate(1.2deg)}.pocket .leaf:nth-child(3){top:-8px}.pocket .leaf:nth-child(3) .cover{transform:rotate(-1deg)}
+.pocket .cover{padding-right:44px}.pocket .cover p{font-size:16px}.pocket .znyzhky .art{font-size:clamp(46px,4.1vw,66px)}.pocket .leaf:is(:hover,:focus-visible) .cover{transform:translateY(-34px) rotate(0)}.pocket .leaf:focus-visible{outline:none}.pocket .leaf:focus-visible .cover{outline:4px solid var(--fg);outline-offset:4px}
+main:has(>.pocket:last-child)~.foot{margin-top:0;position:relative;z-index:2}
+/* сторінка буклета: назва й обкладинка, далі однакові розділи */
+.guide{display:grid;grid-template-columns:7fr 5fr;gap:clamp(30px,6vw,96px);align-items:start;padding:clamp(28px,4vw,60px) var(--pad) 0}.guide h1{font-size:clamp(42px,6.4vw,100px)}.guide .lead{margin:28px 0 32px}
+.guide .leaf{width:min(100%,460px);aspect-ratio:3/4;justify-self:end}.guide .cover{transform:rotate(1.6deg)}
+.part{display:grid;grid-template-columns:5fr 7fr;gap:20px clamp(30px,6vw,96px);margin:clamp(48px,5.5vw,84px) var(--pad) 0;padding-top:26px;border-top:2px solid}.part h2{font-size:clamp(28px,3vw,46px)}
+@media(max-width:900px){.pocket{flex-direction:column}.pocket .leaf{width:min(100%,310px);margin-inline:auto;height:410px;margin-bottom:-74px}.pocket .znyzhky .art{font-size:50px}.pocket .leaf+.leaf{margin-left:0;margin-top:0}.pocket .leaf:nth-child(n){top:0}.cover h3{font-size:32px}.znyzhky .art{font-size:62px}.stub{right:20px;padding-right:34px}
+.guide,.part{grid-template-columns:minmax(0,1fr)}.guide .leaf{justify-self:start;width:min(100%,340px)}.guide .cover h3{font-size:28px}}
+
+/* афіша дня */
+.sess .cal{margin:0 0 28px -10px}
+.filter{display:flex;flex-wrap:wrap;gap:4px 24px;margin:26px 0 24px}.filter button{padding:8px 0;white-space:nowrap}.filter button:hover{text-decoration:underline;text-underline-offset:.35em}.filter button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.posters .allin{background:var(--fg);color:var(--bg);display:flex;align-items:flex-end;padding:20px;text-decoration:none;font-size:clamp(28px,2.7vw,42px);line-height:1.05;transition:background-color .35s,color .35s}.posters .allin:hover{text-decoration:underline;text-decoration-thickness:3px}
+@media(max-width:900px){.sess .cal{margin:0 0 24px -7px}.filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);gap:20px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

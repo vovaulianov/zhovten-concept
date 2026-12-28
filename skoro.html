@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Скоро у прокаті. Кінотеатр «Жовтень»</title>
+<link rel="preconnect" href="https://media.themoviedb.org"><link rel="preload" href="fonts/Terykon-VF.ttf" as="font" crossorigin><link rel="stylesheet" href="base.css?24"><link rel="stylesheet" href="site.css?24">
+<style>:root{--bg:#3A1C78;--fg:#FFB4D6}
+.page h1{font-size:clamp(38px,5.6vw,88px);max-width:none}
+.days{padding:clamp(36px,4vw,60px) var(--pad) 0}.d{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,5vw,80px);padding:28px 0 clamp(64px,8vw,120px);border-top:2px solid}
+.date{position:sticky;top:calc(var(--head) + 24px);align-self:start;font-weight:600;font-size:clamp(20px,1.9vw,28px);line-height:1.1}.date .rub{display:block;font-size:clamp(110px,15vw,230px);line-height:.82;letter-spacing:0;margin:0 0 .08em -.03em}
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(12px,1.4vw,20px)}.fs li:only-child{grid-column:1/-1}
+.fs a{display:block;text-decoration:none}.fs .f{position:relative;aspect-ratio:16/9;overflow:hidden;margin-bottom:14px}.fs img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.fs a:hover img{transform:scale(1.03)}.fs a:hover h3{text-decoration:underline}
+.fs li:only-child h3{font-size:clamp(24px,2.4vw,36px)}.fs p{margin-top:3px}
+@media(max-width:900px){.d{display:block;padding-top:0}.date{top:0;z-index:3;background:var(--bg);transition:background-color .7s;padding:12px 0 10px;margin-bottom:8px;display:flex;align-items:baseline;gap:10px}.date .rub{font-size:64px;margin:0}}
+@media(max-width:560px){.fs{grid-template-columns:minmax(0,1fr);gap:26px}}
+</style></head><body>
+<main><section class="page"><h1>Скоро у прокаті</h1></section><div class="days"></div></main>
+<script src="logo.js?24"></script><script src="films.js?24"></script><script src="site.js?24"></script><script>
+const by=new Map();Object.entries(FILMS).filter(([,f])=>f.from_>TODAY).sort((a,b)=>a[1].from_<b[1].from_?-1:a[1].from_>b[1].from_?1:0).forEach(([id,f])=>by.set(f.from_,[...(by.get(f.from_)||[]),[id,f]]));
+const FULL=['неділя','понеділок','вівторок','середа','четвер','п’ятниця','субота'];
+$('.days').innerHTML=[...by].map(([d,fs])=>`<section class="d" data-id="${fs[0][0]}"><h2 class="date" style="font-family:inherit;letter-spacing:0"><span class="rub">${day(d)}</span> <span>${mon(d)}, ${FULL[dt(d).getDay()]}</span></h2><ul class="fs">${fs.map(([id,f])=>`<li data-id="${id}"><a href="${film(id)}"><div class="f"><span class="age">${f.r}</span><img loading="lazy" ${still(f,"(max-width:900px) 94vw, 62vw")} alt=""></div><h3>${f.t}</h3><p>${f.by}</p></a></li>`).join('')}</ul></section>`).join('');
+// сторінка забарвлюється у кольори дати, що посередині екрана
+const ds=$$('.d');let on;const pick=()=>{const s=ds.find(x=>x.getBoundingClientRect().bottom>innerHeight*.5)||ds.at(-1);if(s!==on){on=s;theme(FILMS[s.dataset.id].bg,FILMS[s.dataset.id].fg)}};
+addEventListener('scroll',pick,{passive:true});pick();
+</script></body></html>

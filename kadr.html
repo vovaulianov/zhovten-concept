@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Кінотеатр «Жовтень»</title>
+<link rel="preconnect" href="https://media.themoviedb.org"><link rel="preload" href="fonts/Terykon-VF.ttf" as="font" crossorigin><link rel="stylesheet" href="base.css?24"><link rel="stylesheet" href="site.css?24">
+<style>
+.hero{position:relative;height:calc(100svh - var(--head));min-height:560px;padding:0 var(--pad) var(--pad);background:var(--bg);transition:background-color .7s}
+.pics{display:block;position:relative;height:100%;overflow:hidden;background:#000}.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}.pics img.on{opacity:1}
+.dock{position:absolute;left:var(--pad);right:calc(var(--pad) - 1px);bottom:calc(var(--pad) - 1px);display:flex;align-items:flex-end;gap:20px}
+.now{order:2;flex:none;width:min(540px,44vw);background:var(--bg);padding:28px 0 1px 32px;transition:background-color .7s;display:flex;flex-direction:column;min-height:214px}
+.now{display:grid}.now>div{grid-area:1/1;display:flex;flex-direction:column;visibility:hidden}.now>div.on{visibility:visible}
+.now h1{font-size:clamp(30px,3.2vw,52px)}.now p{margin:12px 0 22px;max-width:34ch}.now .btn{margin-top:auto;align-self:flex-start}
+.thumbs{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 0 20px 20px}
+.thumbs button{position:relative;flex:1 0 96px;height:92px;overflow:hidden}
+.thumbs img{width:100%;height:100%;object-fit:cover}.thumbs button:focus-visible img{opacity:.6}
+.thumbs i{position:absolute;left:0;bottom:0;height:8px;width:100%;background:var(--fg);transform:scaleX(0);transform-origin:0 0}.thumbs .run i{animation:fill 6.5s linear forwards}.still .thumbs .run i{animation-play-state:paused}.picked .thumbs .run i{animation:none;transform:none}@keyframes fill{to{transform:scaleX(1)}}
+/* сеанси */
+#seansy{scroll-margin-top:0;padding-top:clamp(64px,6vw,96px)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}.bar h2{font-size:clamp(38px,4.4vw,68px)}
+
+.sess .bar .cal{margin:0}@media(min-width:901px){.bar .days{grid-template-columns:repeat(var(--k),64px)}}@media(max-width:900px){.sess .bar .cal{width:calc(100% + 7px);margin:0 0 0 -7px}}
+/* програми */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:clamp(32px,4vw,60px)}
+.card{position:relative;overflow:hidden;min-height:clamp(420px,38vw,580px);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end}
+.card h3{font-family:Terykon;font-weight:900;letter-spacing:.036em;font-size:clamp(28px,2.9vw,46px);line-height:1.08}.card .txt{position:relative;padding:28px;max-width:34em}.card .txt p{margin-top:8px}
+.card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}a.card:hover>img{transform:scale(1.03)}
+.french{grid-column:span 7;background:#3A1C78;color:#FFB4D6;justify-content:space-between}.french ol{padding:0 28px 24px}.french li a{display:grid;grid-template-columns:2.4em 1fr;align-items:baseline;text-decoration:none;font-size:clamp(19px,1.75vw,26px);line-height:1.15;padding:5px 0;font-weight:550}.french li .rub{font-size:1.25em}.french li a:hover span:last-child{text-decoration:underline}
+.lect{grid-column:span 5;background:#0c0c0a;color:#F6E7BD}.lect>svg{position:absolute;left:0;top:0;width:100%;height:68%;fill:none;stroke:#FF5B3A;stroke-width:5;stroke-linecap:round}.lect .txt{height:32%;display:flex;flex-direction:column;justify-content:center}
+.sorr{grid-column:1/-1;color:#2B1D3A}.sorr>img{object-position:50% 55%}.sorr .txt{background:#B9C6DE;align-self:flex-start;max-width:min(480px,84%)}
+/* історія */
+.hist{margin-top:clamp(100px,12vw,180px);display:grid;grid-template-columns:7fr 5fr;align-items:end;gap:clamp(28px,5vw,80px);padding:0 var(--pad)}
+.hist img{width:100%;aspect-ratio:3/2;object-fit:cover}.hist h2{font-size:clamp(38px,4.6vw,72px)}.hist p{margin:24px 0 28px;max-width:32em;font-size:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){.hero{height:auto;min-height:0;padding-bottom:0}.pics{height:104vw;max-height:70svh}.dock{position:static;display:block}.now{width:100%;min-height:212px;padding:20px 0}.thumbs{position:absolute;left:var(--pad);right:var(--pad);top:calc(min(104vw,70svh) - 80px);padding:0 12px}.thumbs button{flex:0 0 96px;height:68px}
+
+.bento{display:flex;flex-direction:column}.lect{min-height:0!important}.lect>svg{position:static;height:auto;aspect-ratio:14/9}.lect .txt{height:auto}.card{min-height:440px}.french{min-height:0}.hist{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<main><section class="hero" aria-label="Фільми тижня"><a class="pics" tabindex="-1" aria-hidden="true"></a><div class="dock"><div class="now"></div><div class="thumbs"></div></div></section>
+<section id="seansy" class="sec sess"><div class="bar"><h2>Сеанси</h2><div class="cal" role="group" aria-label="Дата"></div></div>
+<p class="sr" aria-live="polite"></p><ul class="posters"></ul></section>
+<section id="programy" class="sec"><h2>Більше, ніж показ</h2><div class="bento">
+<div class="card french"><div class="txt"><h3>Вечори французького кіно</h3><p>Чотири прем’єри, сім вечорів о 19:00. За підтримки Французького інституту в Україні.</p></div><ol aria-label="Січень"></ol></div>
+<a class="card lect" href="film.html?id=355599&s=2026-12-29_19:30"><svg viewBox="220 0 700 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image width="1000" height="562.5"/><path d="M436 213 C402 204 385 243 389 266 S415 312 432 308 S471 287 467 255 S440 206 413 219"/><path d="M519 185 C486 176 469 215 473 238 S499 284 515 280 S553 259 549 227 S523 178 497 191"/><path d="M589 206 C555 197 538 237 542 260 S568 307 585 303 S624 281 620 248 S593 199 566 212"/><path d="M697 224 C658 214 638 257 643 282 S673 332 693 328 S738 304 733 269 S702 217 671 230"/></svg><div class="txt"><h3>Лекція перед показом</h3><p>«Ля Палісіада», 29 грудня о 19:30</p></div></a>
+<a class="card sorr" href="film.html?id=356738"><img alt="Кадр із фільму «Благодать»"><div class="txt"><h3>Літо Соррентіно</h3><p>«Велика краса», «Юність» та «Благодать» знову на великому екрані.</p></div></a>
+</div></section>
+<section class="hist"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/c/ca/%D0%9A%D1%96%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80_%22%D0%96%D0%BE%D0%B2%D1%82%D0%B5%D0%BD%D1%8C%22%2C_1931_%D1%80.jpg" alt="Конструктивістська будівля кінотеатру на Костянтинівській, 1931 рік"><div><h2>Дев’яте Держкіно</h2><p>Так називався «Жовтень», коли 29 січня 1931 року тут показали перший фільм, «Гегемон» Миколи Шпиковського. Його ім’я досі носить найбільша зала.</p><a class="btn" href="history.html">Історія кінотеатру</a></div></section>
+</main>
+<script src="logo.js?24"></script><script src="films.js?24"></script><script src="site.js?24"></script><script src="home.js?24"></script><script>$('main').insertAdjacentHTML('beforeend',pocket())</script></body></html>
